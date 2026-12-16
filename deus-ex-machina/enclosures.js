@@ -91,6 +91,38 @@
     });
   });
 
+  // ---------- One app at a time ----------
+  // The CSS shows the app each sheet's tabs pick. This keeps every sheet on
+  // the same app, remembers it, opens the app a link points into, and
+  // follows a download to its app's install steps.
+  var KEY = "dem-host";
+  var picks = document.querySelectorAll("[data-hostpick] input[type=radio]");
+  var setHost = function (host, remember) {
+    Array.prototype.forEach.call(picks, function (input) { input.checked = input.value === host; });
+    if (remember) { try { localStorage.setItem(KEY, host); } catch (e) {} }
+  };
+  if (picks.length) {
+    try { var saved = localStorage.getItem(KEY); if (saved) setHost(saved, false); } catch (e) {}
+    Array.prototype.forEach.call(picks, function (input) {
+      input.addEventListener("change", function () { if (input.checked) setHost(input.value, true); });
+    });
+    var follow = function () {
+      var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var row = el && el.closest("[data-host-switch] [data-host]");
+      if (!row || row.offsetParent) return;
+      setHost(row.getAttribute("data-host").split(" ")[0], false);
+      el.scrollIntoView();
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-release-href]"), function (a) {
+      var host = a.getAttribute("data-release-href");
+      if (host === "st" || host === "tavo" || host === "lumiverse") {
+        a.addEventListener("click", function () { setHost(host, true); });
+      }
+    });
+  }
+
   // ---------- One mark for "next" ----------
   // After a download, the gem moves from the Installing title to that host's steps.
   var gem = document.querySelector("[data-next-gem]");

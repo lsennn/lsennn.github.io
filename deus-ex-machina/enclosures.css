@@ -743,12 +743,11 @@ details[open] > summary > .chev { rotate: 90deg; }
   background: var(--wash);
 }
 
-/* 3 · reasoning off, one column per place you set it */
+/* 3 · reasoning off: the picked app's card */
 .hosts { display: grid; gap: 30px 40px; }
-@container (min-width: 720px) {
-  .hosts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .hosts #model-provider { grid-row: span 2; }
-}
+.host { max-width: 46rem; }
+.host > p + .settings,
+.host > .steps + .settings { margin-top: 10px; }
 .host h4,
 .model h4 {
   margin: 0 0 10px;
@@ -798,12 +797,51 @@ details[open] > summary > .chev { rotate: 90deg; }
   .settings--sheet dt { padding-top: .1em; }
 }
 
+/* ---------- One app at a time ---------- */
+/* A sheet marked data-host-switch shows only the rows of the app its tabs
+   pick; a row for every app carries no data-host. Pure CSS, so it works
+   with scripts off. enclosures.js keeps every sheet's tabs on one app and
+   remembers it. */
+[data-host-switch]:has([data-hostpick] input[value="st"]:checked) [data-host]:not([data-host~="st"]),
+[data-host-switch]:has([data-hostpick] input[value="tavo"]:checked) [data-host]:not([data-host~="tavo"]),
+[data-host-switch]:has([data-hostpick] input[value="lumiverse"]:checked) [data-host]:not([data-host~="lumiverse"]) {
+  display: none;
+}
+/* a hidden row may be a list's first: rule each row from above and clip
+   the rule above the first one shown */
+[data-host-switch] .settings { overflow: clip; }
+[data-host-switch] .settings > div { box-shadow: 0 -1px 0 var(--rule-faint); }
+[data-host-switch] .settings > div + div { border-top: 0; }
+
+.hostpick { margin: 0 0 34px; padding: 0; border: 0; min-width: 0; }
+.hostpick__legend { padding: 0; font: 600 14px/1.5 var(--face-text); color: var(--ash); }
+.hostpick__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hostpick__tab .chip__body {
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 18px 6px 10px;
+  border-radius: var(--radius-control);
+  font: 600 16px/1.2 var(--face-text);
+}
+.hostpick__drawn { width: 30px; height: 30px; }
+/* a phone's sheet: three equal tabs on one row, the drawing over the name */
+@container (max-width: 440px) {
+  .hostpick__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hostpick__tab .chip__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
 /* ---------- Installing ---------- */
 
 .installs { display: grid; gap: 34px 44px; }
-@container (min-width: 980px) {
-  .installs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.install { max-width: 46rem; }
 .install > h3 {
   display: flex;
   align-items: center;

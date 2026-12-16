@@ -342,7 +342,7 @@
   <p class="shelf__older">The releases before it, from V1.0 to V3.0, are in <a href="changes.html">Release notes</a>, each with a link to its release on GitHub.</p>
 </section>
 
-<section id="your-model" class="enc" data-stone="larimar" aria-labelledby="your-model-title">
+<section id="your-model" class="enc" data-stone="larimar" data-host-switch aria-labelledby="your-model-title">
   <div class="enc__head">
     <h2 class="enc__title" id="your-model-title">Your model</h2>
     <p>The preset's default settings need <strong>reasoning off</strong>, or at the lowest effort the model allows. <strong>GLM 5.3</strong> keeps its reasoning on, at low, and still plans with Scene Plan. <strong>Gemini 4 Argon</strong> uses Thinking (Fallback).</p>
@@ -357,6 +357,15 @@
   </div>
 
   <div class="enc__body setup">
+    <fieldset class="hostpick" data-hostpick>
+      <legend class="hostpick__legend">Settings for</legend>
+      <div class="hostpick__tabs">
+        <label class="chip hostpick__tab"><input type="radio" name="host-model" value="st" checked autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/sillytavern.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/sillytavern.night.svg" alt="" width="64" height="64"></span><span class="chip__text">SillyTavern</span></span></label>
+        <label class="chip hostpick__tab"><input type="radio" name="host-model" value="tavo" autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/tavo.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/tavo.night.svg" alt="" width="64" height="64"></span><span class="chip__text">Tavo</span></span></label>
+        <label class="chip hostpick__tab"><input type="radio" name="host-model" value="lumiverse" autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/lumiverse.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/lumiverse.night.svg" alt="" width="64" height="64"></span><span class="chip__text">Lumiverse</span></span></label>
+      </div>
+    </fieldset>
+
     <section class="setup__part" id="model-recommended" aria-labelledby="model-recommended-title">
       <h3 class="setup__title" id="model-recommended-title"><span class="setup__num" aria-hidden="true">1</span>Choose a model</h3>
       <ul class="picks">
@@ -376,10 +385,14 @@
           <div><dt>Temperature</dt><dd>0.75-1.0. Start with 0.75, the default. Gemma 4 and Opus use 1.0.</dd></div>
           <div><dt>Top P</dt><dd>0.95 (default)</dd></div>
           <div><dt>Other samplers</dt><dd>1.0 or disabled (default). Gemma 4 31b uses Top K 64.</dd></div>
-          <div><dt>Post-processing</dt><dd>semi-strict</dd></div>
-          <div><dt>Request model reasoning</dt><dd>off (unchecked)</dd></div>
-          <div><dt>Reasoning effort</dt><dd>minimum or none</dd></div>
-          <div><dt>Scene Plan</dt><dd>on</dd></div>
+          <div data-host="st"><dt>Post-processing</dt><dd>semi-strict</dd></div>
+          <div data-host="st"><dt>Request model reasoning</dt><dd>off (unchecked)</dd></div>
+          <div data-host="st"><dt>Reasoning effort</dt><dd>minimum or none</dd></div>
+          <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"reasoning": {"effort": "none"}}</code> in Request body parameters</dd></div>
+          <div data-host="lumiverse"><dt>API Reasoning</dt><dd>on (checked)</dd></div>
+          <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>None</dd></div>
+          <div data-host="st tavo"><dt>Scene Plan</dt><dd>on</dd></div>
+          <div data-host="lumiverse"><dt>Planning</dt><dd>Scene Plan</dd></div>
         </dl>
       </div>
       <p class="setup__aside">A model that cannot turn its reasoning off, such as Kimi K3, GPT 5.6, Gemini 3.1 Pro or Gemini 3.5 Flash and later, <strong>keeps the lowest effort it allows</strong>, with Scene Plan still on.</p>
@@ -388,7 +401,7 @@
     <section class="setup__part" id="model-reasoning-off" aria-labelledby="model-reasoning-off-title">
       <h3 class="setup__title" id="model-reasoning-off-title"><span class="setup__num" aria-hidden="true">3</span>Turning reasoning off</h3>
       <div class="hosts">
-        <div class="host" id="model-provider">
+        <div class="host" id="model-provider" data-host="st">
           <h4>Your provider</h4>
           <dl class="settings">
             <div><dt>NanoGPT</dt><dd>Choose the model's <strong>non-thinking variant</strong>. For DeepSeek V4 Pro 0813, that is the one without Thinking in its name.</dd></div>
@@ -397,13 +410,16 @@
           </dl>
         </div>
 
-        <div class="host" id="model-tavo">
-          <h4>Tavo</h4>
-          <p>Edit API &gt; the settings icon, top right &gt; <strong>Request body parameters</strong>. Add <code>reasoning: { effort: 'none' }</code>. For a model whose reasoning is always on, add <code>reasoning: { effort: 'low' }</code>. For Gemini, <code>thinkingLevel: low</code>.</p>
+        <div class="host" id="model-tavo" data-host="tavo">
+          <h4>Request body parameters</h4>
+          <p>Edit API &gt; the settings icon, top right &gt; <strong>Request body parameters</strong>. Add <code>{"reasoning": {"effort": "none"}}</code>. For a model whose reasoning is always on, add <code>{"reasoning": {"effort": "low"}}</code>. For Gemini, <code>{"thinkingLevel": "low"}</code>.</p>
+          <dl class="settings">
+            <div><dt>NanoGPT</dt><dd>Choose the model's <strong>non-thinking variant</strong>. For DeepSeek V4 Pro 0813, that is the one without Thinking in its name.</dd></div>
+          </dl>
         </div>
 
-        <div class="host" id="model-lumiverse">
-          <h4>Lumiverse</h4>
+        <div class="host" id="model-lumiverse" data-host="lumiverse">
+          <h4>Configure Prompt Variables and reasoning</h4>
           <ol class="steps">
             <li>In Configure Prompt Variables, set <b>Planning</b> to Scene Plan, or to Thinking (Fallback) for Gemini 4 Argon.</li>
             <li>Check <b>API Reasoning</b> and set <b>Reasoning effort</b> to <b>None</b>. None is what turns reasoning off, and Lumiverse sends it only while API Reasoning is checked.</li>
@@ -411,6 +427,9 @@
             <li>For a model whose reasoning is always on, keep API Reasoning checked and set the effort to low.</li>
             <li>A sampler is off only when it is empty or 0. A 1 is still sent, and providers without that sampler, such as OpenAI, refuse the request with "Unsupported request field". Leave <b>Top K</b> unchecked. If the error names a sampler you cannot see, press Reset in the sampler panel and enter Temperature, Top P and Max Response again.</li>
           </ol>
+          <dl class="settings">
+            <div><dt>NanoGPT</dt><dd>Choose the model's <strong>non-thinking variant</strong>. For DeepSeek V4 Pro 0813, that is the one without Thinking in its name.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -432,16 +451,19 @@
         <div class="model" id="model-glm-52">
           <h4>GLM 5.2</h4>
           <dl class="settings">
-            <div><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
+            <div data-host="st"><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
+            <div data-host="tavo lumiverse"><dt>Settings</dt><dd>the default settings, unchanged</dd></div>
           </dl>
         </div>
 
         <div class="model" id="model-glm-53">
           <h4>GLM 5.3 <span class="model__note">reasoning always on</span></h4>
           <dl class="settings">
-            <div><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
-            <div><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
-            <div><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="st"><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
+            <div data-host="st"><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
+            <div data-host="st"><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"reasoning": {"effort": "low"}}</code> in Request body parameters</dd></div>
+            <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>low</dd></div>
             <div><dt>On NanoGPT</dt><dd>plain GLM 5.3. The Thinking variant reasons too, but it ignores the effort and overthinks.</dd></div>
           </dl>
         </div>
@@ -449,9 +471,11 @@
         <div class="model" id="model-glm-53-flash">
           <h4>GLM 5.3 Flash <span class="model__note">reasoning always on</span></h4>
           <dl class="settings">
-            <div><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
-            <div><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
-            <div><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="st"><dt>Post-processing</dt><dd>merge consecutive roles</dd></div>
+            <div data-host="st"><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
+            <div data-host="st"><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"reasoning": {"effort": "low"}}</code> in Request body parameters</dd></div>
+            <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>low</dd></div>
           </dl>
         </div>
 
@@ -459,8 +483,10 @@
           <h4>Kimi K3 <span class="model__note">reasoning always on</span></h4>
           <dl class="settings">
             <div><dt>Temperature</dt><dd>1.0</dd></div>
-            <div><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
-            <div><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="st"><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
+            <div data-host="st"><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>reasoning: { effort: 'low' }</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"reasoning": {"effort": "low"}}</code> in Request body parameters</dd></div>
+            <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>low</dd></div>
           </dl>
         </div>
 
@@ -468,8 +494,10 @@
           <h4>Gemini 3.1 Pro, Gemini 3.5 to 3.8 Flash <span class="model__note">reasoning always on</span></h4>
           <dl class="settings">
             <div><dt>Temperature</dt><dd>1.0</dd></div>
-            <div><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
-            <div><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>thinkingLevel: low</code> in Additional Parameters &gt; Include Body. On Lumiverse, Auto, with <code>{"thinkingLevel": "low"}</code> in Custom Body and Enabled ticked.</dd></div>
+            <div data-host="st"><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
+            <div data-host="st"><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>thinkingLevel: low</code> in Additional Parameters &gt; Include Body.</dd></div>
+            <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"thinkingLevel": "low"}</code> in Request body parameters</dd></div>
+            <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>low. On other OpenAI-compatible providers, Auto, with <code>{"thinkingLevel": "low"}</code> in Custom Body and Enabled ticked.</dd></div>
             <div><dt>Passthrough</dt><dd>Gemini Instructions, if the filter blocks replies</dd></div>
           </dl>
         </div>
@@ -479,10 +507,14 @@
           <dl class="settings">
             <div><dt>Provider</dt><dd>Google Vertex, recommended</dd></div>
             <div><dt>Samplers</dt><dd>Argon ignores them. Temperature, Top P and Top K have no effect. Leave the defaults.</dd></div>
-            <div><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
-            <div><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>thinkingLevel: low</code> in Additional Parameters &gt; Include Body. <strong>Never minimal or thinkingBudget.</strong> Argon rejects them with an error.</dd></div>
-            <div><dt>Reasoning</dt><dd>in the REASONING section of the prompt list, turn <code>! Scene Plan !</code> off and turn <code>! Thinking ! (FALLBACK)</code> on.</dd></div>
-            <div><dt>Core</dt><dd>turn off <b>Content Policy</b> and <b>Phi's Vow.</b></dd></div>
+            <div data-host="st"><dt>Request model reasoning</dt><dd>on (checked)</dd></div>
+            <div data-host="st"><dt>Reasoning effort</dt><dd>low on OpenRouter. Medium on NanoGPT. On other OpenAI-compatible providers, <code>thinkingLevel: low</code> in Additional Parameters &gt; Include Body. <strong>Never minimal or thinkingBudget.</strong> Argon rejects them with an error.</dd></div>
+            <div data-host="tavo"><dt>Reasoning effort</dt><dd><code>{"thinkingLevel": "low"}</code> in Request body parameters. <strong>Never minimal or thinkingBudget.</strong> Argon rejects them with an error.</dd></div>
+            <div data-host="lumiverse"><dt>Reasoning effort</dt><dd>low. On other OpenAI-compatible providers, Auto, with <code>{"thinkingLevel": "low"}</code> in Custom Body and Enabled ticked. <strong>Never None or minimal.</strong> Argon rejects them with an error.</dd></div>
+            <div data-host="st tavo"><dt>Reasoning</dt><dd>in the REASONING section of the prompt list, turn <code>! Scene Plan !</code> off and turn <code>! Thinking ! (FALLBACK)</code> on.</dd></div>
+            <div data-host="st tavo"><dt>Core</dt><dd>turn off <b>Content Policy</b> and <b>Phi's Vow.</b></dd></div>
+            <div data-host="lumiverse"><dt>Planning</dt><dd>Thinking (Fallback), in Configure Prompt Variables under REASONING.</dd></div>
+            <div data-host="lumiverse"><dt>Core</dt><dd>turn off <b>Content Policy</b> and <b>Phi's Vow</b> in Configure Prompt Variables under CORE.</dd></div>
             <div><dt>Passthrough</dt><dd>Gemini Instructions, on. Gemini Braille is optional and experimental.</dd></div>
           </dl>
         </div>
@@ -1003,13 +1035,23 @@
   </details>
 </section>
 
-<section id="installing" class="enc" data-stone="chrysoprase" aria-labelledby="installing-title">
+<section id="installing" class="enc" data-stone="chrysoprase" data-host-switch aria-labelledby="installing-title">
   <div class="enc__head">
     <h2 class="enc__title" id="installing-title">Installing</h2>
   </div>
 
-  <div class="enc__body installs">
-    <div class="install" id="install-st">
+  <div class="enc__body">
+    <fieldset class="hostpick" data-hostpick>
+      <legend class="hostpick__legend">Installing on</legend>
+      <div class="hostpick__tabs">
+        <label class="chip hostpick__tab"><input type="radio" name="host-install" value="st" checked autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/sillytavern.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/sillytavern.night.svg" alt="" width="64" height="64"></span><span class="chip__text">SillyTavern</span></span></label>
+        <label class="chip hostpick__tab"><input type="radio" name="host-install" value="tavo" autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/tavo.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/tavo.night.svg" alt="" width="64" height="64"></span><span class="chip__text">Tavo</span></span></label>
+        <label class="chip hostpick__tab"><input type="radio" name="host-install" value="lumiverse" autocomplete="off"><span class="chip__body"><span class="drawn hostpick__drawn"><img class="for-day" src="../shared/icons/hosts/lumiverse.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/lumiverse.night.svg" alt="" width="64" height="64"></span><span class="chip__text">Lumiverse</span></span></label>
+      </div>
+    </fieldset>
+
+    <div class="installs">
+    <div class="install" id="install-st" data-host="st">
       <h3><span class="drawn install__drawn"><img class="for-day" src="../shared/icons/hosts/sillytavern.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/sillytavern.night.svg" alt="" width="64" height="64"></span>SillyTavern</h3>
       <ol class="steps">
         <li>Download <code data-release-text="st">DEUS.<wbr>EX.<wbr>MACHINA.<wbr>V4.<wbr>ST.json</code>.</li>
@@ -1024,7 +1066,7 @@
       <p><strong>The regex is required.</strong> If you clicked No, import the preset again and allow it.</p>
     </div>
 
-    <div class="install" id="install-tavo">
+    <div class="install" id="install-tavo" data-host="tavo">
       <h3><span class="drawn install__drawn"><img class="for-day" src="../shared/icons/hosts/tavo.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/tavo.night.svg" alt="" width="64" height="64"></span>Tavo</h3>
       <ol class="steps">
         <li>Download <code data-release-text="tavo">DEUS.<wbr>EX.<wbr>MACHINA.<wbr>V4.<wbr>Tavo.json</code>.</li>
@@ -1048,7 +1090,7 @@
       </ol>
     </div>
 
-    <div class="install" id="install-lumiverse">
+    <div class="install" id="install-lumiverse" data-host="lumiverse">
       <h3><span class="drawn install__drawn"><img class="for-day" src="../shared/icons/hosts/lumiverse.day.svg" alt="" width="64" height="64"><img class="for-night" src="../shared/icons/hosts/lumiverse.night.svg" alt="" width="64" height="64"></span>Lumiverse</h3>
       <ol class="steps">
         <li>Download <code data-release-text="lumiverse">DEUS.<wbr>EX.<wbr>MACHINA.<wbr>V4.<wbr>Lumiverse.json</code>.</li>
@@ -1058,6 +1100,7 @@
         <li>Click <b>Configure Prompt Variables</b> at the top of the Loom block list, on the Preset tab, and set the preset up there. Keep the blocks enabled.</li>
       </ol>
       <p>If your open chat already holds many DEM modules across several messages, <strong>go back to the home screen before you import</strong>, or the import can slow Lumiverse down.</p>
+    </div>
     </div>
   </div>
 </section>
