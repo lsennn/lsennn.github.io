@@ -481,6 +481,8 @@ a.season-tab:hover,
   color: var(--ink);
   cursor: pointer;
   font: inherit;
+  /* Chrome on Android paints a blue tap box, and the cross-fade would hold it on screen */
+  -webkit-tap-highlight-color: transparent;
 }
 .theme-switch[hidden] { display: none; }
 .theme-switch:hover { background: var(--lamplit); }
