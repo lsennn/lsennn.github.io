@@ -6,7 +6,7 @@
   "files": {
     "st": "DEUS.EX.MACHINA.V5.ST.json",
     "tavo": "DEUS.EX.MACHINA.V5.Tavo.json",
-    "lumiverse": "DEUS.EX.MACHINA.V5.Lumiverse.json",
+    "lumiverse": "deus-ex-machina-v5-lumiverse-lumiverse-preset.json",
     "regex": "DEUS.EX.MACHINA.V5.ST.-.Regex.json",
     "summaryception": "DEM-V5-Summaryception-custom-prompt.txt"
   },
