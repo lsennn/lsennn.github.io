@@ -300,6 +300,7 @@ html { scroll-padding-top: 16px; }
 .index-tabs [data-stone="chrysoprase"] { --gem-facets: url("../shared/icons/gems/trillion.svg"); --gem-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.00 1.40L12.01 6.68L14.58 12.80L8.00 13.64L1.42 12.80L3.99 6.68Z' fill='%23000'%3E%3C/path%3E%3C/svg%3E"); }
 .index-tabs [data-stone="morganite"] { --gem-facets: url("../shared/icons/gems/marquise.svg"); --gem-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14.28 2.73L14.85 5.12L13.59 8.28L10.83 11.37L7.31 13.55L3.97 14.25L1.72 13.27L1.15 10.88L2.41 7.72L5.17 4.63L8.69 2.45L12.03 1.75Z' fill='%23000'%3E%3C/path%3E%3C/svg%3E"); }
 .index-tabs [data-stone="moonstone"] { --gem-facets: url("../shared/icons/gems/rose.svg"); --gem-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.00 0.60L14.41 4.30L14.41 11.70L8.00 15.40L1.59 11.70L1.59 4.30Z' fill='%23000'%3E%3C/path%3E%3C/svg%3E"); }
+.index-tabs [data-stone="amethyst"] { --gem-facets: url("../shared/icons/gems/half-moon.svg"); --gem-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0.60 12.60L1.59 8.90L4.30 6.19L8.00 5.20L11.70 6.19L14.41 8.90L15.40 12.60Z' fill='%23000'%3E%3C/path%3E%3C/svg%3E"); }
 .index-tabs__label { flex: 1; min-width: 0; }
 /* the one "you are here" mark: the Antique Gold cut gem, on the current tab */
 .index-tabs__gem {

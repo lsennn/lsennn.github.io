@@ -948,6 +948,9 @@ details[open] > summary > .chev { rotate: 90deg; }
 .credits__legal { color: var(--vellum); font-size: 14.5px; }
 .credits__legal p { text-wrap: pretty; }
 
+/* Where to find me: the server's own lettering, kept on one line */
+.find-me__server { white-space: nowrap; font-weight: 500; }
+
 /* ---------- Narrow sheets ---------- */
 
 @media (max-width: 700px) {
