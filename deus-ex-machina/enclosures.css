@@ -536,6 +536,29 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 }
 .scene__tab .opt__mark { margin-top: 0; }
 
+/* the paper of the samples: follows the letter's folio, and can be switched
+   here for the samples alone (scripts only; hidden in the markup) */
+.scene__paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.scene__paper[hidden] { display: none; }
+.scene__paper-legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+  font: 600 13.5px/1.4 var(--face-text);
+  color: var(--ash);
+}
+.scene__paper-pick .chip__body { min-height: 38px; padding: 5px 14px 5px 9px; font-size: 14.5px; }
+.scene__paper-drawn { width: 22px; height: 22px; }
+
 .scene__panel { display: none; margin-top: 22px; }
 #scene-default:checked ~ .scene__panels [data-setting="default"],
 #scene-literary:checked ~ .scene__panels [data-setting="literary"],
@@ -552,8 +575,9 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 .scene__spec dd { margin: 0; color: var(--ink); }
 
 /* the chat sample: a dark chat screen set into the letter, the same
-   by day and by night. Its page (scene/<setting>.html) fits the frame's
-   height itself; the frame loads only when its setting is shown. */
+   by day and by night; only the Folio paper inside it changes. Its page
+   (scene/<setting>.html, or -day.html) fits the frame's height itself;
+   the frame loads only when its setting is shown. */
 .scene__screen {
   min-height: 240px;
   margin: 20px -16px 0;

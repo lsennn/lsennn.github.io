@@ -1043,7 +1043,7 @@
 <section id="one-scene" class="enc" data-stone="rose-quartz" aria-labelledby="one-scene-title">
   <div class="enc__head">
     <h2 class="enc__title" id="one-scene-title">Sample replies</h2>
-    <p>Replies from four chats with the same character card on GLM 5.4, one chat per setting. Each reply is shown whole, after the player's turn it answers, rendered the way Lumiverse renders it with the Night Folio Full Page visual option on.</p>
+    <p>Replies from four chats with the same character card on GLM 5.4, one chat per setting. Each reply is shown whole, after the player's turn it answers, rendered the way Lumiverse renders it with a Folio Full Page visual option on. The paper follows this page, Night Folio by night and Day Folio by day, and the switch above the replies changes it for them alone.</p>
     <p data-slot="scene">The card opens in the reinforced cellar of Celyn Manor during a bombardment. Sinann, a healer of the Daughters of Underneath, tends to a wounded stranger she found in Glyn Du robes.</p>
     <p>Every turn is played by Fay, a Caer Arian star-sorceress infiltrator posing as a novice of Dofren. All four settings answer the same first message, where Fay tells a cover story about fleeing a border shrine and asks about the stars Sinann mentioned while half asleep.</p>
   </div>
@@ -1062,6 +1062,12 @@
       <label class="scene__tab" for="scene-addons"><span class="opt__mark" aria-hidden="true"></span>Fate &amp; Add-ons</label>
     </div>
 
+    <fieldset class="scene__paper" data-scene-paper hidden>
+      <legend class="scene__paper-legend">Paper</legend>
+      <label class="chip scene__paper-pick"><input type="radio" name="scene-paper" value="night" checked autocomplete="off"><span class="chip__body"><span class="drawn scene__paper-drawn"><img class="for-day" src="../shared/icons/moon.day.svg" alt="" width="24" height="24"><img class="for-night" src="../shared/icons/moon.night.svg" alt="" width="24" height="24"></span><span class="chip__text">Night Folio</span></span></label>
+      <label class="chip scene__paper-pick"><input type="radio" name="scene-paper" value="day" autocomplete="off"><span class="chip__body"><span class="drawn scene__paper-drawn"><img class="for-day" src="../shared/icons/sun.day.svg" alt="" width="24" height="24"><img class="for-night" src="../shared/icons/sun.night.svg" alt="" width="24" height="24"></span><span class="chip__text">Day Folio</span></span></label>
+    </fieldset>
+
     <div class="scene__panels">
       <div class="scene__panel" data-setting="default">
         <dl class="scene__spec">
@@ -1071,7 +1077,7 @@
         <div class="scene__screen" data-scene="default">
           <noscript><iframe src="scene/default.html" title="Default setting: Fay's turn and Sinann's reply, as Lumiverse renders them" loading="lazy" height="2000"></iframe></noscript>
         </div>
-        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with Night Folio Full Page on; every other option at its default.</p>
+        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with <span data-paper-text>Night Folio Full Page</span> on; every other option at its default.</p>
       </div>
 
       <div class="scene__panel" data-setting="literary">
@@ -1083,7 +1089,7 @@
         <div class="scene__screen" data-scene="literary">
           <noscript><iframe src="scene/literary.html" title="Literary setting: Fay's turn and Sinann's reply, as Lumiverse renders them" loading="lazy" height="2000"></iframe></noscript>
         </div>
-        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with Night Folio Full Page on; every other option at its default.</p>
+        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with <span data-paper-text>Night Folio Full Page</span> on; every other option at its default.</p>
       </div>
 
       <div class="scene__panel" data-setting="wanderlust">
@@ -1095,7 +1101,7 @@
         <div class="scene__screen" data-scene="wanderlust">
           <noscript><iframe src="scene/wanderlust.html" title="Phi's Wanderlust setting: Fay's turn and Sinann's reply, as Lumiverse renders them" loading="lazy" height="2000"></iframe></noscript>
         </div>
-        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with Night Folio Full Page on; every other option at its default.</p>
+        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with <span data-paper-text>Night Folio Full Page</span> on; every other option at its default.</p>
       </div>
       <div class="scene__panel" data-setting="addons">
         <dl class="scene__spec">
@@ -1106,22 +1112,67 @@
         <div class="scene__screen" data-scene="addons">
           <noscript><iframe src="scene/addons.html" title="Fate &amp; Add-ons setting: Fay's turn and Sinann's reply, as Lumiverse renders them" loading="lazy" height="2000"></iframe></noscript>
         </div>
-        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with Night Folio Full Page on; every other option at its default.</p>
+        <p class="scene__credit">Written by <span data-slot="model">GLM 5.4</span> with reasoning at low and Scene Plan on, on DEUS EX MACHINA V5, <time data-slot="date" datetime="2026-12-17">17 December 2026</time>. Shown with <span data-paper-text>Night Folio Full Page</span> on; every other option at its default.</p>
       </div>
     </div>
     <script data-scene-frames>
       (function () {
         var fs = document.currentScript && document.currentScript.closest(".scene");
         if (!fs) return;
+        var root = document.documentElement;
+        var sec = fs.closest("section") || fs;
+        var pick = fs.querySelector("[data-scene-paper]");
         var near = false;
+        var paper = function () {
+          var on = pick && pick.querySelector("input:checked");
+          return on && on.value === "day" ? "day" : "night";
+        };
+        var src = function (key) { return "scene/" + key + (paper() === "day" ? "-day" : "") + ".html"; };
+        var NAMES = { night: "Night Folio Full Page", day: "Day Folio Full Page and Day Folio Cards" };
+        // a new frame each time: a changed src would add a history entry, and
+        // Chrome may not load a lazy frame whose src changes, or one added
+        // during the folio's view transition. A frame that replaces one already
+        // shown loads at once.
+        var frame = function (box) {
+          var key = box.dataset.scene;
+          var old = box.querySelector("iframe");
+          var t = document.createElement("template");  // inert: nothing loads before the src is right
+          t.innerHTML = box.querySelector("noscript").textContent;
+          var f = t.content.querySelector("iframe");
+          f.setAttribute("src", src(key));
+          if (old) {
+            f.removeAttribute("loading");
+            f.style.height = old.style.height;
+            box.replaceChild(f, old);
+          } else box.appendChild(f);
+        };
         var show = function () {
           if (!near) return;
           var on = fs.querySelector(".scene__radio:checked");
           var box = on && fs.querySelector('.scene__screen[data-scene="' + on.value + '"]');
-          var ns = box && box.querySelector("noscript");
-          if (!ns || box.querySelector("iframe")) return;
-          box.insertAdjacentHTML("beforeend", ns.textContent);
+          if (!box || !box.querySelector("noscript") || box.querySelector("iframe")) return;
+          frame(box);
         };
+        var repaper = function () {
+          var t = NAMES[paper()];
+          Array.prototype.forEach.call(sec.querySelectorAll("[data-paper-text]"), function (el) { el.textContent = t; });
+          Array.prototype.forEach.call(fs.querySelectorAll(".scene__screen"), function (box) {
+            var f = box.querySelector("iframe");
+            if (f && f.getAttribute("src") !== src(box.dataset.scene)) frame(box);
+          });
+        };
+        var follow = function () {
+          var want = root.dataset.theme === "day" ? "day" : "night";
+          var input = pick && pick.querySelector('input[value="' + want + '"]');
+          if (input && !input.checked) { input.checked = true; repaper(); }
+        };
+        if (pick) {
+          pick.hidden = false;
+          follow();
+          repaper();
+          pick.addEventListener("change", repaper);
+          new MutationObserver(follow).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        }
         fs.addEventListener("change", show);
         var go = function () { near = true; show(); };
         if (!("IntersectionObserver" in window)) return go();
