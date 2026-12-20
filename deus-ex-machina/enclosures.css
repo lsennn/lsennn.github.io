@@ -500,7 +500,7 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 #scene-default:checked ~ .scene__tabs [for="scene-default"],
 #scene-literary:checked ~ .scene__tabs [for="scene-literary"],
 #scene-wanderlust:checked ~ .scene__tabs [for="scene-wanderlust"],
-#scene-fate:checked ~ .scene__tabs [for="scene-fate"] {
+#scene-addons:checked ~ .scene__tabs [for="scene-addons"] {
   border-style: solid;
   border-color: var(--stone-ink);
   background: var(--wash);
@@ -513,14 +513,14 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 #scene-default:checked ~ .scene__tabs [for="scene-default"] .opt__mark,
 #scene-literary:checked ~ .scene__tabs [for="scene-literary"] .opt__mark,
 #scene-wanderlust:checked ~ .scene__tabs [for="scene-wanderlust"] .opt__mark,
-#scene-fate:checked ~ .scene__tabs [for="scene-fate"] .opt__mark {
+#scene-addons:checked ~ .scene__tabs [for="scene-addons"] .opt__mark {
   border-style: solid;
   border-color: var(--stone-ink);
 }
 #scene-default:checked ~ .scene__tabs [for="scene-default"] .opt__mark::after,
 #scene-literary:checked ~ .scene__tabs [for="scene-literary"] .opt__mark::after,
 #scene-wanderlust:checked ~ .scene__tabs [for="scene-wanderlust"] .opt__mark::after,
-#scene-fate:checked ~ .scene__tabs [for="scene-fate"] .opt__mark::after {
+#scene-addons:checked ~ .scene__tabs [for="scene-addons"] .opt__mark::after {
   content: "";
   position: absolute;
   inset: 2.5px;
@@ -530,7 +530,7 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 #scene-default:focus-visible ~ .scene__tabs [for="scene-default"],
 #scene-literary:focus-visible ~ .scene__tabs [for="scene-literary"],
 #scene-wanderlust:focus-visible ~ .scene__tabs [for="scene-wanderlust"],
-#scene-fate:focus-visible ~ .scene__tabs [for="scene-fate"] {
+#scene-addons:focus-visible ~ .scene__tabs [for="scene-addons"] {
   outline: 2px solid var(--amethyst);
   outline-offset: 2px;
 }
@@ -540,7 +540,7 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
 #scene-default:checked ~ .scene__panels [data-setting="default"],
 #scene-literary:checked ~ .scene__panels [data-setting="literary"],
 #scene-wanderlust:checked ~ .scene__panels [data-setting="wanderlust"],
-#scene-fate:checked ~ .scene__panels [data-setting="fate"] { display: block; }
+#scene-addons:checked ~ .scene__panels [data-setting="addons"] { display: block; }
 
 .scene__spec {
   display: flex;
@@ -555,9 +555,8 @@ input:checked + * .opt__cost { color: var(--stone-ink); }
    by day and by night. Its page (scene/<setting>.html) fits the frame's
    height itself; the frame loads only when its setting is shown. */
 .scene__screen {
-  max-width: 860px;
   min-height: 240px;
-  margin: 20px 0 0;
+  margin: 20px -16px 0;
   padding: 7px;
   border-radius: calc(var(--radius-page) + 7px);
   background: #17121f;

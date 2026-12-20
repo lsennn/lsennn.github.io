@@ -430,7 +430,7 @@ a.season-tab:hover,
 
 @media (max-width: 560px) {
   .season-bar__inner { padding: 6px 8px; }
-  .season-bar__links { margin-left: 0; width: 100%; justify-content: flex-end; }
+  .season-bar__links { margin-left: 0; width: 100%; flex-wrap: wrap; justify-content: flex-end; }
   .season-tab, .season-link { padding: 6px 8px; min-height: 44px; }
   .season-link { font-size: 14px; }
 }

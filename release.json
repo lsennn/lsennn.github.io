@@ -1,14 +1,14 @@
 {
-  "version": "4.0",
-  "tag": "v4.0",
-  "date": "2026-11-18",
+  "version": "5.0",
+  "tag": "v5.0",
+  "date": "2026-12-20",
   "repo": "lsennn/Deus-ex-machina",
   "files": {
-    "st": "DEUS.EX.MACHINA.V4.ST.json",
-    "tavo": "DEUS.EX.MACHINA.V4.Tavo.json",
-    "lumiverse": "DEUS.EX.MACHINA.V4.Lumiverse.json",
-    "regex": "DEUS.EX.MACHINA.V4.ST.-.Regex.json",
-    "summaryception": "DEM-V4-Summaryception-custom-prompt.txt"
+    "st": "DEUS.EX.MACHINA.V5.ST.json",
+    "tavo": "DEUS.EX.MACHINA.V5.Tavo.json",
+    "lumiverse": "DEUS.EX.MACHINA.V5.Lumiverse.json",
+    "regex": "DEUS.EX.MACHINA.V5.ST.-.Regex.json",
+    "summaryception": "DEM-V5-Summaryception-custom-prompt.txt"
   },
   "links": {
     "lumiverse": "https://illarin.com/download/b38b3e23-dc28-4c01-b520-94cb27371dda/preset_lumiverse"
